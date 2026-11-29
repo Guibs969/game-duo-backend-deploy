@@ -1,0 +1,17 @@
+# Gambiarra da apresentação: o Render free dorme após 15 min sem requisição.
+# Faz um GET a cada 10 min (consulta o banco, então também mantém o Supabase ativo).
+# Desligar depois da apresentação: Actions > Manter back acordado > ... > Disable workflow.
+name: Manter back acordado
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /api/jogos
+        run: curl -fsS --retry 3 --retry-delay 20 --max-time 90 https://game-duo-backend-deploy.onrender.com/api/jogos
